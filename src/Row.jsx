@@ -1,7 +1,7 @@
 import { useRef, useEffect } from 'react';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import { COLUMNS, STATUS_OPTIONS, STANCE_OPTIONS } from './constants.js';
+import { STATUS_OPTIONS, STANCE_OPTIONS } from './constants.js';
 
 // ─── Cell ────────────────────────────────────────────────────────────────────
 
@@ -185,7 +185,7 @@ function DragHandle(props) {
 
 // ─── Sortable Row ─────────────────────────────────────────────────────────────
 
-export default function SortableRow({ row, editingCell, onStartEdit, onSaveCell, onCancelEdit, onDelete }) {
+export default function SortableRow({ row, columns, editingCell, onStartEdit, onSaveCell, onCancelEdit, onDelete }) {
   const {
     attributes, listeners, setNodeRef,
     transform, transition, isDragging,
@@ -217,7 +217,7 @@ export default function SortableRow({ row, editingCell, onStartEdit, onSaveCell,
         </button>
       </td>
 
-      {COLUMNS.map(col => {
+      {columns.map(col => {
         const isEditing = editingCell?.rowId === row.id && editingCell?.colKey === col.key;
         return (
           <td key={col.key} className="px-3 py-2.5" style={{ minWidth: col.minW }}>
@@ -233,17 +233,20 @@ export default function SortableRow({ row, editingCell, onStartEdit, onSaveCell,
         );
       })}
 
-      {/* Delete */}
-      <td className="pr-3 pl-0 py-3 w-8">
+      {/* Delete — always visible, subtle until hovered */}
+      <td className="pr-3 pl-0 py-3 w-10">
         <button
           onClick={() => onDelete(row.id)}
-          className="text-gray-200 hover:text-red-400 opacity-0 group-hover:opacity-100 transition-colors"
+          className="text-gray-300 hover:text-red-500 hover:bg-red-50 rounded p-1 transition-colors"
           title="Delete initiative"
         >
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none"
-            stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
-            <line x1="2.5" y1="2.5" x2="11.5" y2="11.5"/>
-            <line x1="11.5" y1="2.5" x2="2.5" y2="11.5"/>
+            stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+            <polyline points="2,4 12,4"/>
+            <path d="M5,4V2.5a.5.5,0,0,1,.5-.5h3a.5.5,0,0,1,.5.5V4"/>
+            <rect x="3" y="4" width="8" height="8" rx="1"/>
+            <line x1="5.5" y1="7" x2="5.5" y2="10"/>
+            <line x1="8.5" y1="7" x2="8.5" y2="10"/>
           </svg>
         </button>
       </td>
